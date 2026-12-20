@@ -12,6 +12,7 @@ if [ -z "$1" ]; then
       echo -n " [${dir%/}](#${dir%/})"
     fi
   done
+  echo -n " [All TILs by date](#all-tils-by-date)"
   echo
   echo
 else
@@ -43,3 +44,20 @@ for dir in $dirs; do
   done | awk -F' -- ' '{print $2 " -- " $0}' | sort -r | awk -F' -- ' '{print $2}'
   echo
 done
+
+# flat list of all notes, newest change first (ISO dates, so that sorting works)
+if [ -z "$1" ]; then
+  echo "## All TILs by date"
+  echo
+  for file in */*.md; do
+    rename_commits=$(git log --follow --diff-filter=R --format='%H' -- "$file")
+    rename_regex="SDFSEURNEVERMATCH"
+    for commit in $rename_commits; do
+      rename_regex="$rename_regex|$commit"
+    done
+    # newest content commit first: YYYY-MM-DD
+    iso_date=$(git log --follow --format="%ad-%H" --date=short -- "$file" | grep -Ev "$rename_regex" | head -n 1 | cut -c1-10)
+    echo "${iso_date} * [$(head -n 1 "$file" | sed 's/# //')]($file)"
+  done | sort -r | sed -E 's/^([^ ]*) \* (.*)$/* \2 - \1/'
+  echo
+fi

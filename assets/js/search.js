@@ -2,12 +2,39 @@ console.log("SearchImpl.js loaded");
 
 let embeddings = [];
 let embeddingsPromise = null;
+let searchCounter = 0; // to ignore results of outdated searches
+const queryEmbeddingCache = new Map(); // avoids paying for the same query again on back / forward
 
 // Fetch the embeddings on page load
 window.addEventListener('load', () => {
     embeddingsPromise = loadEmbeddings();
     embeddingsPromise.catch(() => {}); // errors are reported when a search is triggered
+
+    // restore the search from the URL (?q=...). Do not prompt for an API key on page load, though.
+    const query = new URLSearchParams(location.search).get('q');
+    if (query) {
+        document.getElementById('search').value = query;
+        history.replaceState({q: query}, '', location.href);
+        if (hasApiKey()) runSearch(query);
+    }
 });
+
+// browser back / forward: show the state belonging to the history entry
+window.addEventListener('popstate', event => {
+    const query = new URLSearchParams(location.search).get('q') || '';
+    document.getElementById('search').value = query;
+    if (query) {
+        runSearch(query);
+    } else {
+        searchCounter++;
+        document.getElementById('search-result').innerHTML = '';
+    }
+});
+
+function hasApiKey() {
+    const apiKey = localStorage.getItem('openai_api_key');
+    return !!apiKey && apiKey.startsWith('sk-');
+}
 
 async function loadEmbeddings() {
     const nocache = Math.floor(new Date().getTime() / 86400000);
@@ -30,10 +57,21 @@ document.getElementById('search').addEventListener('keydown', event => {
     }
 });
 
-async function triggerSearch(event) {
+function triggerSearch(event) {
     const query = document.getElementById('search').value.trim();
     if (!query) return;
 
+    // make the search a history entry so that back / forward switch between searches
+    const url = new URL(location.href);
+    if (url.searchParams.get('q') !== query) {
+        url.searchParams.set('q', query);
+        history.pushState({q: query}, '', url);
+    }
+    return runSearch(query);
+}
+
+async function runSearch(query) {
+    const thisSearch = ++searchCounter;
     try {
         showMessage('Searching ...');
 
@@ -42,7 +80,12 @@ async function triggerSearch(event) {
         await embeddingsPromise;
 
         // Get the embedding of the search query
-        const queryEmbedding = await getQueryEmbedding(query);
+        let queryEmbedding = queryEmbeddingCache.get(query);
+        if (!queryEmbedding) {
+            queryEmbedding = await getQueryEmbedding(query);
+            if (queryEmbedding) queryEmbeddingCache.set(query, queryEmbedding);
+        }
+        if (thisSearch !== searchCounter) return; // a newer search or history navigation took over
         if (!queryEmbedding) {
             showMessage('Search cancelled: an OpenAI API key is needed.');
             return;
@@ -63,6 +106,7 @@ async function triggerSearch(event) {
         displayResults(results.slice(0, 25));
     } catch (error) {
         console.error(error);
+        if (thisSearch !== searchCounter) return;
         embeddingsPromise = embeddings.length ? embeddingsPromise : null; // retry loading next time
         showMessage('Search failed: ' + error.message);
     }
