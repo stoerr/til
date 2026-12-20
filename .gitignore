@@ -26,3 +26,6 @@ replay_pid*
 # llm search created databases
 *.db
 
+
+# personal helper script, not tracked
+hpsxcommittimes.js

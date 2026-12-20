@@ -22,10 +22,9 @@ an [AI (embedding) based search](search.md).
 <!-- After that line the rest is generated from makeindex.sh from github workflow  -->
 <!-- index start -->
 
-
 ## Topics list
 
- [AdobeAEM](#AdobeAEM) [ApacheSling](#ApacheSling) [Docker](#Docker) [DotNet](#DotNet) [Github](#Github) [IntelliJIdea](#IntelliJIdea) [Javascript](#Javascript) [LLM](#LLM) [Misc](#Misc)
+ [AdobeAEM](#AdobeAEM) [ApacheSling](#ApacheSling) [Docker](#Docker) [DotNet](#DotNet) [Github](#Github) [IntelliJIdea](#IntelliJIdea) [Javascript](#Javascript) [LLM](#LLM) [Misc](#Misc) [All TILs by date](#all-tils-by-date)
 
 ## [AdobeAEM](#AdobeAEM)
 
@@ -79,9 +78,45 @@ an [AI (embedding) based search](search.md).
 * [Some hints for screencasts destined for Youtube using iMovie](Misc/iMovieYoutubeScreencasts.md) - 24-05-2025
 * [SQLite stuff](Misc/sqlite.md) - 30-05-2024
 * [SEO woes](Misc/SEO.md) - 01-05-2024
+* [Referenzen bei der Bewerbung](Misc/Referenzen.md) - 20-12-2026
 * [Logfile Analysis](Misc/LogfileAnalysis.md) - 02-02-2025
 * [Interesting tricks about bash](Misc/bashstuff.md) - 20-04-2024
 * [How to collect all files of a server in a pom.xml to have them in the IDE](Misc/collectServerFilesInPom.md) - 09-07-2024
 * [Creating Maven Sites](Misc/MavenSite.md) - 07-12-2023
 * [AI Meetups in Dresden, Germany](Misc/AI-Meetups-Dresden.md) - 30-05-2024
+
+## All TILs by date
+
+* [Referenzen bei der Bewerbung](Misc/Referenzen.md) - 2026-12-20
+* [Creating Javascript Bookmarklets](Javascript/Bookmarklets.md) - 2025-08-27
+* [Some hints for screencasts destined for Youtube using iMovie](Misc/iMovieYoutubeScreencasts.md) - 2025-05-24
+* [Notes about AEM Live Copies](AdobeAEM/AEMLiveCopy.md) - 2025-05-24
+* [Content sync to / from JCR for Adobe AEM](AdobeAEM/AemContentSync.md) - 2025-05-24
+* [Logfile Analysis](Misc/LogfileAnalysis.md) - 2025-02-02
+* [Miscellaneous about Vue.js](Javascript/VueMisc.md) - 2024-10-25
+* [Some links / insights about AEM workflows](AdobeAEM/AemWorkflows.md) - 2024-08-03
+* [How to collect all files of a server in a pom.xml to have them in the IDE](Misc/collectServerFilesInPom.md) - 2024-07-09
+* [SQLite stuff](Misc/sqlite.md) - 2024-05-30
+* [AI Meetups in Dresden, Germany](Misc/AI-Meetups-Dresden.md) - 2024-05-30
+* [SEO woes](Misc/SEO.md) - 2024-05-01
+* [Interesting tricks about bash](Misc/bashstuff.md) - 2024-04-20
+* [Ideas for ChatGPT custom instructions](LLM/custominstructions.md) - 2024-01-13
+* [Some experimental results about OpenAI GPTs](LLM/OpenAI-GPTs.md) - 2024-01-05
+* [How to find out ChatGPT's system prompt](LLM/chatgpt-systemprompt.md) - 2024-01-05
+* [How to analyze the component structure of a site](AdobeAEM/AnalyzeSite.md) - 2023-12-19
+* [Print AEM Clientlib Graph](AdobeAEM/AemClientlibGraph.md) - 2023-12-07
+* [Creating Maven Sites](Misc/MavenSite.md) - 2023-12-07
+* [Unsorted helpful information about Adobe AEM](AdobeAEM/AemMisc.md) - 2023-11-07
+* [Some tipps and experiences with Github Markdown](Github/GithubMarkdownTipps.md) - 2023-10-26
+* [LLM Embeddings (usage of tool by Simon Willison)](LLM/llm-embeddings-swillison.md) - 2023-10-26
+* [Some relevant info about TouchUI Dialog Creation in Adobe AEM](AdobeAEM/AemTouchUIDialogStuff.md) - 2023-09-24
+* [Miscellaneous points about Adobe AEM Javascript](AdobeAEM/AemJavascriptMisc.md) - 2023-09-24
+* [How to extend the AEM Side Panel](AdobeAEM/AemSidebarExtension.md) - 2023-09-24
+* [General points for developing DotNet on Mac](DotNet/DotNetOnMac.md) - 2023-09-24
+* [Various Docker commands](Docker/VariousDockerCommands.md) - 2023-08-29
+* [Miscellaneous Stuff about IntelliJ IDEA](IntelliJIdea/IntellJIdeaMisc.md) - 2023-08-24
+* [How to open files in IntelliJ from the MacOS command line](IntelliJIdea/openInIntelliJCommandLine.md) - 2023-08-24
+* [Exporting the JCR content to the filesystem](ApacheSling/ContentExportToFilesystem.md) - 2023-08-22
+* [AEM Archetype comments](AdobeAEM/AemArchetypeStuff.md) - 2023-08-15
+* [Structure analysis of Adobe AEM WKND site](AdobeAEM/AemWKNDStructureReports.md) - 2023-08-08
 
