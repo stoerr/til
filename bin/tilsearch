@@ -7,16 +7,16 @@ if test -L "$progfile"; then
   progfile=$(readlink "$progfile")
 fi
 progdir=$(dirname "$progfile")/..
-cd $progdir
+cd "$progdir" || exit 3
 
 DB=db/llmsearch.db
 
 # if $DB does not exist or is older than a week
 # then update it using bin/llmupdatedb.sh
-if [[ ! -f $DB ]] || [[ $(find $DB -mtime +7) ]]; then
+if [[ ! -f "$DB" ]] || [[ $(find "$DB" -mtime +7) ]]; then
   # echo starting database update
   bin/llmupdatedb.sh >& /dev/null
   # echo finished database update
 fi
 
-llm similar til -d $DB -n 20 -c "$*" | fgrep -v /node_modules/
+llm similar til -d "$DB" -n 20 -c "$*" | grep -Fv /node_modules/

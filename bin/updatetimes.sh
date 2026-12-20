@@ -3,12 +3,12 @@
 # Loop through all markdown files
 for file in */*.md; do
   # Get the date of the first commit that changed the file content
-  rename_commits=$(git log --follow --diff-filter=R --format='%H' -- $file)
+  rename_commits=$(git log --follow --diff-filter=R --format='%H' -- "$file")
   rename_regex="SDFSEURNEVERMATCH"
   for commit in $rename_commits; do
     rename_regex="$rename_regex|$commit"
   done
-  commitdates=$(git log --follow --format="%ad-%H" --date=short -- $file | egrep -v "$rename_regex" | awk -F- '{print $3"-"$2"-"$1}')
+  commitdates=$(git log --follow --format="%ad-%H" --date=short -- "$file" | grep -Ev "$rename_regex" | awk -F- '{print $3"-"$2"-"$1}')
 
   first_commit_date=$(echo "$commitdates" | tail -1)
 

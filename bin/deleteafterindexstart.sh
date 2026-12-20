@@ -7,8 +7,9 @@ if [ ! -f "$1" ]; then
   exit 1
 fi
 
-sed -i -e '/<!-- index start -->/,$c\
-<!-- index start -->\
-\
-' $1
-rm $1-e || true
+tmp=$(mktemp) || exit 2
+awk '
+  /<!-- index start -->/ && !done { print; print ""; done = 1; skip = 1 }
+  !skip { print }
+' "$1" > "$tmp" && cat "$tmp" > "$1"
+rm -f "$tmp"

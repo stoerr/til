@@ -5,9 +5,14 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' > sitemap.xml
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' >> sitemap.xml
 
 # For each .md file in the repository
-for file in $(find . -type f -name "*.md"); do
-    # If file name starts with hpsx, skip it
-    if [[ $file == "./hpsx"* ]]; then
+while IFS= read -r file; do
+    # If file name starts with hpsx (personal notes) or is CLAUDE.md, skip it
+    if [[ $(basename "$file") == hpsx* || $file == "./CLAUDE.md" ]]; then
+        continue
+    fi
+
+    # Skip pages that are marked noindex in their front matter
+    if head -n 5 "$file" | grep -qE '^noindex: *true'; then
         continue
     fi
 
@@ -35,7 +40,7 @@ echo "  <url>" >> sitemap.xml
 echo "    <loc>https://til.stoerr.net/$html_path</loc>" >> sitemap.xml
 echo "    <lastmod>$last_commit_date</lastmod>" >> sitemap.xml
 echo "  </url>" >> sitemap.xml
-done
+done < <(find . -type f -name "*.md" | sort)
 
 # Close the sitemap.xml file
 echo '</urlset>' >> sitemap.xml

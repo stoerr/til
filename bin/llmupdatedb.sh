@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-echo update database for llmsearch.sh
+echo update database for bin/tilsearch
 echo large language model based search
 progfile=$0
 if test -L "$progfile"; then
