@@ -1,0 +1,5 @@
+/* override of the leap-day theme: let the yellow banner span the whole page width */
+#banner {
+  right: 0;
+  margin-right: 0;
+}

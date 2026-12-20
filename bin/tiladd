@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# open a TIL note in IntelliJ IDEA, together with the TIL project directory
+# usage: tiladd <path-to-file>
+# The project directory is the parent of the bin directory containing this script,
+# with symlinks resolved, so tiladd also works when it is symlinked elsewhere (e.g. into ~/dev/bin).
+
+if [[ $# -ne 1 ]]; then
+  echo "usage: $(basename "$0") <path-to-file>" >&2
+  exit 2
+fi
+
+# resolve symlinks of this script (readlink -f is not available on older macOS)
+progfile=$0
+while [[ -L "$progfile" ]]; do
+  target=$(readlink "$progfile")
+  if [[ "$target" == /* ]]; then
+    progfile=$target
+  else
+    progfile=$(dirname "$progfile")/$target
+  fi
+done
+progdir=$(cd "$(dirname "$progfile")/.." && pwd -P) || exit 3
+
+# absolute path of the file to open, relative paths are relative to the current directory
+filedir=$(cd "$(dirname "$1")" 2>/dev/null && pwd -P) || { echo "no such directory: $(dirname "$1")" >&2; exit 1; }
+file="$filedir/$(basename "$1")"
+
+exec idea "$progdir" "$file"
