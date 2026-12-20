@@ -1,5 +1,12 @@
 #!/bin/bash
 # for all directories in the current directory we print the name of the directory
+
+# Jekyll (kramdown) gives headings the id of their lowercased text, e.g. "## AdobeAEM" -> id="adobeaem",
+# so the anchor links must be lowercase too. Topic directory names are plain alphanumerics.
+anchor() {
+  echo "$1" | tr '[:upper:]' '[:lower:]'
+}
+
 if [ -z "$1" ]; then
   dirs=*/
 
@@ -9,7 +16,7 @@ if [ -z "$1" ]; then
   for dir in $dirs; do
     # if there is a markdown file in there
     if [ -n "$(ls -A $dir/*.md 2>/dev/null)" ]; then
-      echo -n " [${dir%/}](#${dir%/})"
+      echo -n " [${dir%/}](#$(anchor "${dir%/}"))"
     fi
   done
   echo -n " [All TILs by date](#all-tils-by-date)"
@@ -25,7 +32,7 @@ for dir in $dirs; do
     continue
   fi
   # print the directory name without the trailing slash
-  echo "## [${dir%/}](#${dir%/})"
+  echo "## [${dir%/}](#$(anchor "${dir%/}"))"
   echo
   for file in ${dir}*.md; do
     # print e.g. * [title](dirname/file.md) - 2020-04-19

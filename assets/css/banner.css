@@ -11,3 +11,6 @@
     margin-right: calc(50% - 336px);
   }
 }
+
+/* hide the GitHub octocat logo at the left of the banner */
+#banner #logo { display: none; }
