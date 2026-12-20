@@ -24,9 +24,9 @@ an [AI (embedding) based search](search.md).
 
 ## Topics list
 
- [AdobeAEM](#AdobeAEM) [ApacheSling](#ApacheSling) [Docker](#Docker) [DotNet](#DotNet) [Github](#Github) [IntelliJIdea](#IntelliJIdea) [Javascript](#Javascript) [LLM](#LLM) [Misc](#Misc) [All TILs by date](#all-tils-by-date)
+ [AdobeAEM](#adobeaem) [ApacheSling](#apachesling) [Docker](#docker) [DotNet](#dotnet) [Github](#github) [IntelliJIdea](#intellijidea) [Javascript](#javascript) [LLM](#llm) [Misc](#misc) [All TILs by date](#all-tils-by-date)
 
-## [AdobeAEM](#AdobeAEM)
+## [AdobeAEM](#adobeaem)
 
 * [Unsorted helpful information about Adobe AEM](AdobeAEM/AemMisc.md) - 07-11-2023
 * [Structure analysis of Adobe AEM WKND site](AdobeAEM/AemWKNDStructureReports.md) - 08-08-2023
@@ -40,40 +40,40 @@ an [AI (embedding) based search](search.md).
 * [Content sync to / from JCR for Adobe AEM](AdobeAEM/AemContentSync.md) - 24-05-2025
 * [AEM Archetype comments](AdobeAEM/AemArchetypeStuff.md) - 15-08-2023
 
-## [ApacheSling](#ApacheSling)
+## [ApacheSling](#apachesling)
 
 * [Exporting the JCR content to the filesystem](ApacheSling/ContentExportToFilesystem.md) - 22-08-2023
 
-## [Docker](#Docker)
+## [Docker](#docker)
 
 * [Various Docker commands](Docker/VariousDockerCommands.md) - 29-08-2023
 
-## [DotNet](#DotNet)
+## [DotNet](#dotnet)
 
 * [General points for developing DotNet on Mac](DotNet/DotNetOnMac.md) - 24-09-2023
 
-## [Github](#Github)
+## [Github](#github)
 
 * [Some tipps and experiences with Github Markdown](Github/GithubMarkdownTipps.md) - 26-10-2023
 
-## [IntelliJIdea](#IntelliJIdea)
+## [IntelliJIdea](#intellijidea)
 
 * [Miscellaneous Stuff about IntelliJ IDEA](IntelliJIdea/IntellJIdeaMisc.md) - 24-08-2023
 * [How to open files in IntelliJ from the MacOS command line](IntelliJIdea/openInIntelliJCommandLine.md) - 24-08-2023
 
-## [Javascript](#Javascript)
+## [Javascript](#javascript)
 
 * [Miscellaneous about Vue.js](Javascript/VueMisc.md) - 25-10-2024
 * [Creating Javascript Bookmarklets](Javascript/Bookmarklets.md) - 27-08-2025
 
-## [LLM](#LLM)
+## [LLM](#llm)
 
 * [Some experimental results about OpenAI GPTs](LLM/OpenAI-GPTs.md) - 05-01-2024
 * [LLM Embeddings (usage of tool by Simon Willison)](LLM/llm-embeddings-swillison.md) - 26-10-2023
 * [Ideas for ChatGPT custom instructions](LLM/custominstructions.md) - 13-01-2024
 * [How to find out ChatGPT's system prompt](LLM/chatgpt-systemprompt.md) - 05-01-2024
 
-## [Misc](#Misc)
+## [Misc](#misc)
 
 * [Some hints for screencasts destined for Youtube using iMovie](Misc/iMovieYoutubeScreencasts.md) - 24-05-2025
 * [SQLite stuff](Misc/sqlite.md) - 30-05-2024
