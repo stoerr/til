@@ -1,15 +1,45 @@
-/* override of the leap-day theme: let the yellow banner span the whole page width */
+/* Overrides of the leap-day theme.
+   Layout: the blue header scrolls away with the page; the yellow banner follows it in the
+   normal flow, spans the whole page width and sticks to the top of the window once reached. */
+
+header { position: static; width: auto; }
+
 #banner {
-  right: 0;
-  margin-right: 0;
+  position: sticky;
+  top: 0;
+  left: auto;
+  right: auto;
+  width: auto;
+  margin: 0;
+}
+
+/* the Home button was position:fixed; keep it aligned with the left edge of the main block
+   inside the banner (the banner is the containing block now) */
+#banner .fork {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: -325px;
 }
 
 /* the wrapper is 650px wide and centred; align the GitHub button with its right edge.
-   The banner is 100vw wide, has 1px border + 10px padding on the right. */
+   The banner has 1px border + 10px padding on the right. */
 @media screen and (min-width: 721px) {
   #banner .downloads {
     margin-right: calc(50% - 336px);
   }
+}
+
+@media screen and (max-width: 720px) {
+  #banner .fork { left: 20px; margin-left: 0; }
+}
+
+/* the banner is no longer fixed over the content, so the main block needs no top offset
+   (the theme hides the banner below 481px and has its own section margin there) */
+@media screen and (min-width: 481px) {
+  section { margin-top: 20px; }
+  /* anchor targets (e.g. #github from the Topics list) must stay below the sticky banner (52px) */
+  :target { scroll-margin-top: 70px; }
 }
 
 /* hide the GitHub octocat logo at the left of the banner */
