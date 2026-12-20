@@ -3,3 +3,11 @@
   right: 0;
   margin-right: 0;
 }
+
+/* the wrapper is 650px wide and centred; align the GitHub button with its right edge.
+   The banner is 100vw wide, has 1px border + 10px padding on the right. */
+@media screen and (min-width: 721px) {
+  #banner .downloads {
+    margin-right: calc(50% - 336px);
+  }
+}
